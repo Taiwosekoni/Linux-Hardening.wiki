@@ -1,0 +1,14 @@
+Linux is a dominant force in the world of computing—powering servers, cloud platforms, and critical infrastructure around the globe. While its open-source nature allows for transparency and customization, it also demands strong administrative discipline to secure properly. A default Linux install may include open ports, unmonitored services, and permissive user configurations that leave systems vulnerable. As cyber threats evolve, system hardening becomes essential—not just for compliance, but for real-world defense.
+
+Linux hardening involves systematically locking down the operating system to reduce potential attack vectors. Key components of this process include configuring a host-based firewall (like ufw or iptables) to control inbound and outbound traffic, and securing remote access by limiting SSH logins, enforcing key-based authentication, and disabling root login. You'll also focus on securing user accounts through strong password policies, proper group assignments, and account auditing. Another critical aspect is the management of software and services—removing unnecessary packages, disabling unneeded daemons, and ensuring that automatic update/upgrade policies are in place to patch known vulnerabilities. Additionally, configuring audit and log systems using tools like auditd and rsyslog ensures visibility into system activity, helping to detect suspicious behavior before it becomes a full-blown incident.
+
+In this lab, you'll step into the role of a Linux administrator responsible for hardening a newly deployed system. Through a guided series of tasks, you’ll implement security best practices related to firewalls, remote access, user management, software hygiene, patching, and system auditing. By the end, you'll have transformed a default Linux install into a much more secure and resilient system. Whether you’re aiming to secure cloud servers, enterprise infrastructure, or your own home lab, this experience will provide a strong foundation for managing and protecting Linux environments.
+
+Linux System Security Best Practices
+1. Configure host-based firewall (ufw, iptables)
+2. Secure remote login access by limiting SSH logins, and enforcing key-based authentication and disabling root login.
+3. Secure user accounts through strong password policy enforcement
+4. Proper group assignments and acount auditing.
+5. Software and services management by removing unnecessary packages, disabling unneeded daemons, and ensuring automatic update/upgrade policies are in place to patch known vulnerabilities.
+6. System loggings and auditing through auditd and rsyslog.
+2. 
