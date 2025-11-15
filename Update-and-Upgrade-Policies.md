@@ -118,16 +118,3 @@ For RHEL/Fedora:
 
 Use dnf-automatic or Red Hat Insights automation
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Task | Debian/Ubuntu | RHEL 7 | RHEL 8/9 | Notes
--- | -- | -- | -- | --
-Update packages | apt update && apt upgrade | yum update | dnf update | Regular patching
-Kernel updates | Included in updates | Included | Included | Essential for security
-Long-term support | 5 + 5 yrs | 10 yrs | 12 yrs | Pick LTS for production
-Auto-updates | unattended-upgrades | yum-cron | dnf-automatic | Recommended
-
-</body></html><!--EndFragment-->
-</body>
-</html>
