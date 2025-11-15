@@ -37,3 +37,30 @@ Overwrite existing data with zero: dd if=/dev/zero of=/dev/mapper/EDCdrive.
 Format the partition: mkfs.ext4 /dev/mapper/EDCdrive -L "Strategos USB".
 Mount it and start using it like a usual partition: mount /dev/mapper/EDCdrive /media/secure-USB.
 In the terminal below, we show a real example of encrypting a USB flash memory that initially has one partition at /dev/sdb1 in NTFS format.
+
+sudo lsblk ------ to check your system disk
+sudo blkid ------- to know your blk id
+sudo cryptsetup -y -v luksFormat /dev/sdb1 --- to set up partition for LUKS encryption
+sudo cryptsetup luksOpen /dev/sdb1 EDCdrive 
+sudo mkfd.ext4 /dev/mapper/EDCdrive -L "Strategos USB"
+sudo mount /dev/mapper/EDCdrive /media/secure-USB 
+cryptsetup luksDump /dev/sdb1 ----- to check LUKS settings
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Command | Purpose
+-- | --
+lsblk | Lists drives/partitions
+blkid | Shows filesystem UUIDs/types
+cryptsetup luksFormat | Initializes LUKS encryption
+cryptsetup luksOpen | Unlocks encrypted volume
+mkfs.ext4 | Formats inside the encrypted container
+mount | Mounts the decrypted mapper device
+cryptsetup luksDump | Shows LUKS configuration
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+
