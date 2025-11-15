@@ -46,3 +46,4 @@ Let’s say you only want to allow traffic to the local SSH server and block eve
 iptables -A INPUT -j DROP to block all incoming traffic not allowed in previous rules.
 iptables -A OUTPUT -j DROP to block all outgoing traffic not allowed in previous rules.
 
+In practice, you should flush (delete) previous rules before applying new ones. This action can be achieved using iptables -F
