@@ -1,120 +1,41 @@
-🛡️ Linux Security Updates & Patch Management Guide
+It is vital that you keep your system updated with the latest security patches and bug fixes.
 
-Keeping your Linux system updated is essential for maintaining security, stability, and protection against newly discovered vulnerabilities. This guide summarizes how updates work across Debian-based, RedHat-based, and enterprise distributions — and why kernel and automatic updates matter.
+You can update a Debian-based distribution, such as Ubuntu, with the following two commands:
 
-🔄 Updating Debian-Based Distributions (Ubuntu, Debian)
+apt update to download package information from the configured sources
+apt upgrade to install available upgrades for all packages from the configured sources
+You can update a RedHat or Fedora system using the following:
 
-Use the following commands:
+dnf update on newer releases (Red Hat Enterprise Linux 8 and later)
+yum update on older releases (Red Hat Enterprise Linux 7 and earlier)
+Since we are talking about production systems, we need to select distributions that will continue to receive updates smoothly for many years.
 
-sudo apt update
+Ubuntu LTS Releases
+For example, Ubuntu releases a Long Term Support (LTS) version every two years. LTS releases have an even version number (indicating the year) with 04 (for April), such as 18.04, 20.04, and 22.04. An LTS version will grant you five years of security updates for the base OS without a subscription and another five years if you pay for Extended Security Maintenance (ESM). For more information, you might want to check [The Ubuntu lifecycle and release cadence](https://ubuntu.com/about/release-cycle).
 
-Downloads package information from configured repositories.
+Using an Ubuntu LTS release, you can download updates without a subscription for the first five years. Consider the following Linux system with Ubuntu 14.04. It was released in 2014, and its free support ended in April 2019. In other words, free update service was available till 2019. In the terminal below, we see that there are 133 additional updates that we can download and install if we have an Ubuntu Pro (Infra-Only) subscription (previously known as Ubuntu Advantage (UA) for Infrastructure).
 
-sudo apt upgrade
+Ubuntu 14.04 was released more than five years ago; hence, free updates are no longer available. From the security point of view, the user should either get an Ubuntu Pro subscription or switch to a new LTS release, such as Ubuntu 22.04. Continuing to run a system that does not receive security updates exposes the system and the whole network to additional risk.
 
+RedHat Releases
+RedHat Enterprise Linux 8 and 9 offer 12 years of support in three phases:
 
-Installs available upgrades for all installed packages.
+Full Support for five years
+Maintenance Support for five years
+Extended Life Phase for two years
+For example, Red Hat Enterprise Linux 9 was released on May 18, 2022. It can benefit from updates as follows:
 
-🔄 Updating RedHat-Based Distributions (RHEL, CentOS, Fedora)
-Newer versions (RHEL 8+, Fedora):
-sudo dnf update
+Full support till May 31, 2027
+Maintenance support till May 31, 2032
+For more details, check [Red Hat Enterprise Linux Life Cycle](https://access.redhat.com/support/policy/updates/errata/).
 
-Older versions (RHEL 7, CentOS 7):
-sudo yum update
+Kernel Updates
+Updating the system should not be limited to the installed software; it should consider updating the kernel. For instance, in 2016, a security vulnerability that affects the Linux kernel was discovered. It allows an attacker to gain root access to a system by exploiting a race condition in the copy-on-write (COW) mechanism, giving it the name “Dirty COW.” The vulnerability is present in all Linux kernel versions from 2.6.22 onwards. It has been patched in most major Linux distributions, but it is still a threat to systems that have not been updated.
 
-📅 Choosing Long-Support Distributions
+Because Dirty COW is a severe vulnerability that can allow attackers to gain root access to Linux systems, it is crucial to keep your system, including its kernel, up-to-date with the latest security patches to reduce the risk of exploitation.
 
-For production systems, long-term update availability is critical.
+Automatic Updates
+Now that you have a Linux system with security updates throughout its life, we must ensure that the updates are properly installed, and security fixes are applied.
 
-🐧 Ubuntu LTS Releases
-
-Ubuntu releases a Long Term Support (LTS) version every two years.
-
-Examples:
-
-18.04
-
-20.04
-
-22.04
-
-LTS Support Duration:
-
-5 years of free security updates
-
-+5 years with paid Extended Security Maintenance (ESM)
-
-Example:
-
-Ubuntu 14.04 (released 2014):
-
-Free updates ended: April 2019
-
-After that, updates require Ubuntu Pro/ESM
-
-In unsupported systems:
-
-apt update may show large pending updates requiring a subscription.
-
-🎩 Red Hat Enterprise Linux (RHEL) Support Lifecycle
-
-RHEL 8 and 9 offer 12 years of support, divided into phases:
-
-1. Full Support — 5 years
-
-Active feature improvements, bug fixes, security patches
-
-2. Maintenance Support — 5 years
-
-Security fixes, limited bug fixes
-
-3. Extended Life Phase — 2 years
-
-Critical fixes only
-
-Example — RHEL 9:
-
-Released: May 18, 2022
-
-Full support until May 31, 2027
-
-Maintenance support until May 31, 2032
-
-For details: Red Hat Enterprise Linux Life Cycle documentation.
-
-🧬 Kernel Updates Matter (Dirty COW Example)
-
-Updating software alone isn’t enough — the kernel must also be patched.
-
-⚠️ Dirty COW Vulnerability (CVE-2016-5195)
-
-Found in 2016
-
-Affected all kernels from 2.6.22 onward
-
-Allowed attackers to gain root privileges via a race condition
-
-Patched in most major distributions
-
-Still dangerous for systems that haven't installed updates
-
-Lesson: Always update the kernel, not just packages.
-
-🔧 Automatic Updates
-
-Once you’re running a supported distribution, ensure updates are applied promptly.
-
-Best Practices:
-
-Monitor security advisories & vulnerability announcements
-
-Enable automatic updates when appropriate (safe in stability-focused distros)
-
-For Ubuntu:
-
-Use unattended-upgrades
-
-For RHEL/Fedora:
-
-Use dnf-automatic or Red Hat Insights automation
-
+Stay updated with security news in case of a vulnerability that affects your systems is disclosed.
+Depending on the Linux distribution that you are using, consider configuring automatic updates. Automating updates on Linux distributions that prioritize stability over cutting-edge technology would be safe.
