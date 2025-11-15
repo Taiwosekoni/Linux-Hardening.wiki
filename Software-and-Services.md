@@ -101,21 +101,3 @@ Telnet | SSH (Secure Shell)
 TFTP | SFTP / SCP
 
 
-<hr>
-<p>If you'd like, I can format this as:</p>
-<ul>
-<li>
-<p>📄 A PDF</p>
-</li>
-<li>
-<p>📘 A two-column cheat sheet</p>
-</li>
-<li>
-<p>🖼️ A graphic or diagram-based version</p>
-</li>
-<li>
-<p>🛠️ A security hardening checklist template</p>
-</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html>
